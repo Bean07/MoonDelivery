@@ -1,0 +1,175 @@
+[gd_scene load_steps=24 format=3 uid="uid://dd5nxad8wph1v"]
+
+[ext_resource type="Script" uid="uid://c2wl3ft5ehfyu" path="res://Scripts/SimpleShip.gd" id="1_hw4l3"]
+[ext_resource type="Texture2D" uid="uid://b2ikkwy1baid1" path="res://Assets/SimpleShip.png" id="2_pi5np"]
+[ext_resource type="Texture2D" uid="uid://shqxblldsqkw" path="res://Assets/Circle.png" id="3_aajf2"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_80c6s"]
+friction = 0.3
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_80c6s"]
+radius = 4.39734
+height = 24.788
+
+[sub_resource type="Gradient" id="Gradient_k2y7u"]
+colors = PackedColorArray(0.882353, 0.498039, 0, 1, 0.439216, 0.439216, 0.439216, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_hw4l3"]
+gradient = SubResource("Gradient_k2y7u")
+
+[sub_resource type="Curve" id="Curve_twkfr"]
+_data = [Vector2(0, 0.0786518), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_pi5np"]
+curve = SubResource("Curve_twkfr")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_aajf2"]
+lifetime_randomness = 0.4
+particle_flag_disable_z = true
+inherit_velocity_ratio = 1.0
+direction = Vector3(0, 0, 0)
+spread = 27.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.5
+scale_max = 3.0
+scale_curve = SubResource("CurveTexture_pi5np")
+color_ramp = SubResource("GradientTexture1D_hw4l3")
+
+[sub_resource type="Gradient" id="Gradient_pi5np"]
+offsets = PackedFloat32Array(0.5, 1)
+colors = PackedColorArray(0.384314, 0.596078, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_aajf2"]
+gradient = SubResource("Gradient_pi5np")
+
+[sub_resource type="Curve" id="Curve_f2x3s"]
+_data = [Vector2(0, 0.11236), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_u02nq"]
+curve = SubResource("Curve_f2x3s")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_sjxpa"]
+lifetime_randomness = 0.4
+particle_flag_disable_z = true
+inherit_velocity_ratio = 1.0
+direction = Vector3(0, 0, 0)
+gravity = Vector3(0, 0, 0)
+scale_max = 2.0
+scale_curve = SubResource("CurveTexture_u02nq")
+color_ramp = SubResource("GradientTexture1D_aajf2")
+
+[sub_resource type="Gradient" id="Gradient_aajf2"]
+colors = PackedColorArray(1, 1, 1, 0.796078, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_f2x3s"]
+gradient = SubResource("Gradient_aajf2")
+
+[sub_resource type="Curve" id="Curve_pi5np"]
+_data = [Vector2(0, 0.404494), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_aajf2"]
+curve = SubResource("Curve_pi5np")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_f2x3s"]
+lifetime_randomness = 0.4
+particle_flag_disable_z = true
+gravity = Vector3(0, 0, 0)
+scale_min = 0.05
+scale_max = 0.1
+scale_curve = SubResource("CurveTexture_aajf2")
+color_ramp = SubResource("GradientTexture1D_f2x3s")
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_u02nq"]
+gradient = SubResource("Gradient_aajf2")
+
+[sub_resource type="CurveTexture" id="CurveTexture_f2x3s"]
+curve = SubResource("Curve_pi5np")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_pi5np"]
+lifetime_randomness = 0.4
+particle_flag_disable_z = true
+gravity = Vector3(0, 0, 0)
+scale_min = 0.05
+scale_max = 0.1
+scale_curve = SubResource("CurveTexture_f2x3s")
+color_ramp = SubResource("GradientTexture1D_u02nq")
+
+[node name="Ship" type="RigidBody2D"]
+physics_interpolation_mode = 2
+mass = 100.0
+physics_material_override = SubResource("PhysicsMaterial_80c6s")
+center_of_mass_mode = 1
+continuous_cd = 1
+script = ExtResource("1_hw4l3")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+z_index = 1
+scale = Vector2(2, 2)
+texture = ExtResource("2_pi5np")
+
+[node name="CollisionBoxBody" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(0, -64, -2, -63, -22, -32, -22, 42, -14, 46, 14, 46, 22, 42, 22, -32, 2, -63)
+
+[node name="CollisionLeftLeg" type="CollisionShape2D" parent="."]
+position = Vector2(-25, 53)
+rotation = 0.579513
+scale = Vector2(0.909608, 1.03484)
+shape = SubResource("CapsuleShape2D_80c6s")
+
+[node name="CollisionRightLeg" type="CollisionShape2D" parent="."]
+position = Vector2(25, 53)
+rotation = -0.579449
+scale = Vector2(0.909608, 1.03484)
+shape = SubResource("CapsuleShape2D_80c6s")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(0.8, 0.8)
+process_callback = 0
+
+[node name="ExhaustAnchor" type="Node2D" parent="."]
+position = Vector2(0, 44)
+
+[node name="RegularParticles" type="GPUParticles2D" parent="ExhaustAnchor"]
+z_index = -1
+emitting = false
+amount = 1800
+texture = ExtResource("3_aajf2")
+lifetime = 3.0
+interpolate = false
+fract_delta = false
+draw_order = 0
+process_material = SubResource("ParticleProcessMaterial_aajf2")
+
+[node name="SupperParticles" type="GPUParticles2D" parent="ExhaustAnchor"]
+z_index = -1
+emitting = false
+amount = 1800
+texture = ExtResource("3_aajf2")
+lifetime = 3.0
+interpolate = false
+fract_delta = false
+draw_order = 0
+process_material = SubResource("ParticleProcessMaterial_sjxpa")
+
+[node name="RcsRigAnchor" type="Node2D" parent="."]
+position = Vector2(20, -28)
+
+[node name="RigParticles" type="GPUParticles2D" parent="RcsRigAnchor"]
+emitting = false
+texture = ExtResource("3_aajf2")
+preprocess = 0.05
+draw_order = 0
+process_material = SubResource("ParticleProcessMaterial_f2x3s")
+
+[node name="RcsLefAnchor" type="Node2D" parent="."]
+position = Vector2(-20, -28)
+
+[node name="LefParticles" type="GPUParticles2D" parent="RcsLefAnchor"]
+emitting = false
+texture = ExtResource("3_aajf2")
+preprocess = 0.05
+draw_order = 0
+process_material = SubResource("ParticleProcessMaterial_pi5np")

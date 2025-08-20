@@ -1,0 +1,82 @@
+[gd_scene load_steps=13 format=3 uid="uid://deepot11f0hsr"]
+
+[ext_resource type="Texture2D" uid="uid://shqxblldsqkw" path="res://Assets/Circle.png" id="1_bewvn"]
+[ext_resource type="Script" uid="uid://c6ik7lu8wy6it" path="res://Scripts/MainThruster.gd" id="1_qqfaf"]
+
+[sub_resource type="Gradient" id="Gradient_qqfaf"]
+colors = PackedColorArray(0.882353, 0.498039, 0, 1, 0.439216, 0.439216, 0.439216, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_hw4l3"]
+gradient = SubResource("Gradient_qqfaf")
+
+[sub_resource type="Curve" id="Curve_7w2uh"]
+_data = [Vector2(0, 0.0786518), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_pi5np"]
+curve = SubResource("Curve_7w2uh")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_t4t8n"]
+lifetime_randomness = 0.4
+particle_flag_disable_z = true
+inherit_velocity_ratio = 1.0
+direction = Vector3(0, 0, 0)
+spread = 27.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.5
+scale_max = 3.0
+scale_curve = SubResource("CurveTexture_pi5np")
+color_ramp = SubResource("GradientTexture1D_hw4l3")
+
+[sub_resource type="Gradient" id="Gradient_1wp6k"]
+offsets = PackedFloat32Array(0.5, 1)
+colors = PackedColorArray(0.384314, 0.596078, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_aajf2"]
+gradient = SubResource("Gradient_1wp6k")
+
+[sub_resource type="Curve" id="Curve_kf7t8"]
+_data = [Vector2(0, 0.11236), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_u02nq"]
+curve = SubResource("Curve_kf7t8")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_7e4a5"]
+lifetime_randomness = 0.4
+particle_flag_disable_z = true
+inherit_velocity_ratio = 1.0
+direction = Vector3(0, 0, 0)
+gravity = Vector3(0, 0, 0)
+scale_max = 2.0
+scale_curve = SubResource("CurveTexture_u02nq")
+color_ramp = SubResource("GradientTexture1D_aajf2")
+
+[node name="MainThruster" type="Node2D" node_paths=PackedStringArray("fx_reg", "fx_sup")]
+script = ExtResource("1_qqfaf")
+fx_reg = NodePath("ExhaustAnchor/RegularParticles")
+fx_sup = NodePath("ExhaustAnchor/SupperParticles")
+
+[node name="ExhaustAnchor" type="Node2D" parent="."]
+
+[node name="RegularParticles" type="GPUParticles2D" parent="ExhaustAnchor"]
+z_index = -1
+emitting = false
+amount = 1800
+texture = ExtResource("1_bewvn")
+lifetime = 3.0
+interpolate = false
+fract_delta = false
+draw_order = 0
+process_material = SubResource("ParticleProcessMaterial_t4t8n")
+
+[node name="SupperParticles" type="GPUParticles2D" parent="ExhaustAnchor"]
+z_index = -1
+emitting = false
+amount = 1800
+texture = ExtResource("1_bewvn")
+lifetime = 3.0
+interpolate = false
+fract_delta = false
+draw_order = 0
+process_material = SubResource("ParticleProcessMaterial_7e4a5")

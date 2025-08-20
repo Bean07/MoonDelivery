@@ -1,0 +1,38 @@
+[gd_scene load_steps=8 format=3 uid="uid://d1dpg7dgmpmnj"]
+
+[ext_resource type="Script" uid="uid://cew5nje78gl1b" path="res://Scripts/RcsPort.gd" id="1_e2v83"]
+[ext_resource type="Texture2D" uid="uid://shqxblldsqkw" path="res://Assets/Circle.png" id="2_o8vvk"]
+
+[sub_resource type="Gradient" id="Gradient_tpsvh"]
+colors = PackedColorArray(1, 1, 1, 0.796078, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_f2x3s"]
+gradient = SubResource("Gradient_tpsvh")
+
+[sub_resource type="Curve" id="Curve_1cjx0"]
+_data = [Vector2(0, 0.404494), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_aajf2"]
+curve = SubResource("Curve_1cjx0")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_yovf6"]
+lifetime_randomness = 0.4
+particle_flag_disable_z = true
+gravity = Vector3(0, 0, 0)
+scale_min = 0.05
+scale_max = 0.1
+scale_curve = SubResource("CurveTexture_aajf2")
+color_ramp = SubResource("GradientTexture1D_f2x3s")
+
+[node name="RcsPort" type="Node2D" node_paths=PackedStringArray("fx")]
+script = ExtResource("1_e2v83")
+fx = NodePath("Fx")
+force = 5000.0
+
+[node name="Fx" type="GPUParticles2D" parent="."]
+emitting = false
+texture = ExtResource("2_o8vvk")
+preprocess = 0.05
+draw_order = 0
+process_material = SubResource("ParticleProcessMaterial_yovf6")

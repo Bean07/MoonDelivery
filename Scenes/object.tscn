@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3 uid="uid://chtucujsrljpa"]
+
+[ext_resource type="Script" uid="uid://beeldsbm0j1c7" path="res://Scenes/Object.gd" id="1_h806f"]
+[ext_resource type="Script" uid="uid://camd1chlmjttg" path="res://Scripts/RoughCircle.gd" id="3_xf5hi"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_h806f"]
+friction = 10.0
+rough = true
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_h806f"]
+
+[node name="Body" type="StaticBody2D"]
+physics_material_override = SubResource("PhysicsMaterial_h806f")
+script = ExtResource("1_h806f")
+mass = 100000.0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(32.8363, 0, 32.9506, 3.24535, 32.0572, 6.37657, 31.732, 9.6258, 30.7156, 12.7228, 29.3811, 15.7045, 27.5145, 18.3846, 25.6307, 21.0346, 23.5619, 23.5619, 21.039, 25.6361, 18.2232, 27.2729, 15.4308, 28.8691, 12.6081, 30.4387, 9.55403, 31.4954, 6.44639, 32.4082, 3.24503, 32.9473, 2.02098e-15, 33.0062, -3.2633, 33.1329, -6.48264, 32.5904, -9.54547, 31.4672, -12.6174, 30.4612, -15.4026, 28.8162, -18.4817, 27.6598, -20.9172, 25.4877, -23.2422, 23.2422, -25.2618, 20.7319, -27.5003, 18.3751, -29.2126, 15.6145, -30.4991, 12.6332, -31.3834, 9.52006, -32.469, 6.45849, -33.1287, 3.26289, -32.709, 4.00557e-15, -32.7462, -3.22522, -32.5657, -6.47772, -31.8443, -9.65985, -30.6126, -12.6802, -29.2133, -15.6148, -27.3106, -18.2484, -25.7039, -21.0947, -23.3358, -23.3358, -21.1071, -25.7191, -18.4414, -27.5995, -15.6836, -29.3419, -12.7221, -30.7138, -9.66253, -31.8531, -6.44603, -32.4064, -3.25569, -33.0556, -6.11205e-15, -33.2735, 3.21009, -32.5926, 6.46093, -32.4813, 9.51522, -31.3675, 12.5211, -30.2286, 15.5472, -29.0867, 18.313, -27.4073, 20.8029, -25.3485, 23.312, -23.312, 25.4413, -20.8792, 27.5565, -18.4126, 28.9657, -15.4825, 30.715, -12.7226, 31.799, -9.64613, 32.5832, -6.4812, 33.0885, -3.25893)
+script = ExtResource("3_xf5hi")
+radius = 33.0
+roughness = 0.01
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = SubResource("CanvasTexture_h806f")

@@ -1,0 +1,26 @@
+[gd_scene load_steps=6 format=3 uid="uid://b6f05ip2jouas"]
+
+[ext_resource type="Script" uid="uid://b8y2fipox7uda" path="res://Scripts/Main.gd" id="1_idj7w"]
+[ext_resource type="Texture2D" uid="uid://cmvrvtowtu75b" path="res://Assets/BackgroundStars.jpg" id="3_kln2b"]
+[ext_resource type="PackedScene" uid="uid://cclxu5ily3opg" path="res://Scenes/GreyShipTest.tscn" id="3_rgh2o"]
+[ext_resource type="PackedScene" uid="uid://chtucujsrljpa" path="res://Scenes/object.tscn" id="4_rgh2o"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_rgh2o"]
+blend_mode = 1
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_idj7w")
+
+[node name="BackgroundStars" type="Sprite2D" parent="."]
+z_index = -1
+material = SubResource("CanvasItemMaterial_rgh2o")
+position = Vector2(-26, 6)
+rotation = 3.14159
+scale = Vector2(16.1337, 14.1864)
+texture = ExtResource("3_kln2b")
+
+[node name="Ship" parent="." instance=ExtResource("3_rgh2o")]
+
+[node name="Body" parent="." groups=["staticBodies"] instance=ExtResource("4_rgh2o")]
+position = Vector2(3364, 1166)
+scale = Vector2(-30.5426, -30.5426)

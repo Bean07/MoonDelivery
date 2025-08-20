@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://cjqd41sshnltb"]
+
+[ext_resource type="Script" uid="uid://55udmaqd0maq" path="res://Scripts/RcsThruster3.gd" id="1_1cjx0"]
+[ext_resource type="PackedScene" uid="uid://d1dpg7dgmpmnj" path="res://Scenes/RcsPort.tscn" id="2_tpsvh"]
+
+[node name="RcsThruster3" type="Node2D" node_paths=PackedStringArray("ports")]
+script = ExtResource("1_1cjx0")
+ports = [NodePath("RcsPortA"), NodePath("RcsPortB"), NodePath("RcsPortC")]
+
+[node name="RcsPortA" parent="." instance=ExtResource("2_tpsvh")]
+
+[node name="RcsPortB" parent="." instance=ExtResource("2_tpsvh")]
+
+[node name="RcsPortC" parent="." instance=ExtResource("2_tpsvh")]
