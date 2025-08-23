@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://b8y2fipox7uda" path="res://Scripts/Main.gd" id="1_idj7w"]
 [ext_resource type="Texture2D" uid="uid://cmvrvtowtu75b" path="res://Assets/BackgroundStars.jpg" id="3_kln2b"]
-[ext_resource type="PackedScene" uid="uid://cclxu5ily3opg" path="res://Scenes/GreyShipTest.tscn" id="3_rgh2o"]
-[ext_resource type="PackedScene" uid="uid://chtucujsrljpa" path="res://Scenes/object.tscn" id="4_rgh2o"]
+[ext_resource type="PackedScene" uid="uid://ixnsbostmfx8" path="res://Scenes/GreyShip.tscn" id="3_rgh2o"]
+[ext_resource type="PackedScene" uid="uid://f2cd20i7syor" path="res://Scenes/DefualtMoon.tscn" id="4_rgh2o"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_rgh2o"]
 blend_mode = 1
@@ -21,6 +21,8 @@ texture = ExtResource("3_kln2b")
 
 [node name="Ship" parent="." instance=ExtResource("3_rgh2o")]
 
-[node name="Body" parent="." groups=["staticBodies"] instance=ExtResource("4_rgh2o")]
-position = Vector2(3364, 1166)
-scale = Vector2(-30.5426, -30.5426)
+[node name="DefualtMoon" parent="." instance=ExtResource("4_rgh2o")]
+position = Vector2(6076, 2966)
+
+[node name="DefualtMoon2" parent="." instance=ExtResource("4_rgh2o")]
+position = Vector2(-4693, -3400)

@@ -1,8 +1,9 @@
-[gd_scene load_steps=24 format=3 uid="uid://brwpd1mx5nto8"]
+[gd_scene load_steps=7 format=3 uid="uid://ixnsbostmfx8"]
 
-[ext_resource type="Script" uid="uid://bytds8dk2bohs" path="res://Scripts/GreyShip.gd" id="1_fko3x"]
+[ext_resource type="Script" uid="uid://rcoik5siiyee" path="res://Scripts/GreyShip.gd" id="1_fko3x"]
 [ext_resource type="Texture2D" uid="uid://dig3pcasrn4a2" path="res://Assets/GreyShip.png" id="1_l5cwc"]
-[ext_resource type="Texture2D" uid="uid://shqxblldsqkw" path="res://Assets/Circle.png" id="3_xtbrp"]
+[ext_resource type="PackedScene" uid="uid://deepot11f0hsr" path="res://Scenes/MainThruster.tscn" id="3_p0aw5"]
+[ext_resource type="PackedScene" uid="uid://cjqd41sshnltb" path="res://Scenes/RcsThruster3.tscn" id="4_fa8tt"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_80c6s"]
 friction = 0.3
@@ -11,97 +12,12 @@ friction = 0.3
 radius = 1.15937
 height = 3.49176
 
-[sub_resource type="Gradient" id="Gradient_k2y7u"]
-colors = PackedColorArray(0.882353, 0.498039, 0, 1, 0.439216, 0.439216, 0.439216, 1)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_fko3x"]
-gradient = SubResource("Gradient_k2y7u")
-
-[sub_resource type="Curve" id="Curve_twkfr"]
-_data = [Vector2(0, 0.0786518), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
-point_count = 2
-
-[sub_resource type="CurveTexture" id="CurveTexture_eagw4"]
-curve = SubResource("Curve_twkfr")
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_aajf2"]
-lifetime_randomness = 0.4
-particle_flag_disable_z = true
-inherit_velocity_ratio = 1.0
-direction = Vector3(0, 0, 0)
-spread = 27.0
-gravity = Vector3(0, 0, 0)
-scale_min = 0.5
-scale_max = 3.0
-scale_curve = SubResource("CurveTexture_eagw4")
-color_ramp = SubResource("GradientTexture1D_fko3x")
-
-[sub_resource type="Gradient" id="Gradient_pi5np"]
-offsets = PackedFloat32Array(0.5, 1)
-colors = PackedColorArray(0.384314, 0.596078, 1, 1, 1, 1, 1, 1)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_xtbrp"]
-gradient = SubResource("Gradient_pi5np")
-
-[sub_resource type="Curve" id="Curve_f2x3s"]
-_data = [Vector2(0, 0.11236), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
-point_count = 2
-
-[sub_resource type="CurveTexture" id="CurveTexture_8duil"]
-curve = SubResource("Curve_f2x3s")
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_sjxpa"]
-lifetime_randomness = 0.4
-particle_flag_disable_z = true
-inherit_velocity_ratio = 1.0
-direction = Vector3(0, 0, 0)
-gravity = Vector3(0, 0, 0)
-scale_max = 2.0
-scale_curve = SubResource("CurveTexture_8duil")
-color_ramp = SubResource("GradientTexture1D_xtbrp")
-
-[sub_resource type="Gradient" id="Gradient_aajf2"]
-colors = PackedColorArray(1, 1, 1, 0.796078, 1, 1, 1, 0)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_b7hcl"]
-gradient = SubResource("Gradient_aajf2")
-
-[sub_resource type="Curve" id="Curve_pi5np"]
-_data = [Vector2(0, 0.404494), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
-point_count = 2
-
-[sub_resource type="CurveTexture" id="CurveTexture_gfmkj"]
-curve = SubResource("Curve_pi5np")
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_f2x3s"]
-lifetime_randomness = 0.4
-particle_flag_disable_z = true
-gravity = Vector3(0, 0, 0)
-scale_min = 0.05
-scale_max = 0.1
-scale_curve = SubResource("CurveTexture_gfmkj")
-color_ramp = SubResource("GradientTexture1D_b7hcl")
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_u02nq"]
-gradient = SubResource("Gradient_aajf2")
-
-[sub_resource type="CurveTexture" id="CurveTexture_f2x3s"]
-curve = SubResource("Curve_pi5np")
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_pi5np"]
-lifetime_randomness = 0.4
-particle_flag_disable_z = true
-gravity = Vector3(0, 0, 0)
-scale_min = 0.05
-scale_max = 0.1
-scale_curve = SubResource("CurveTexture_f2x3s")
-color_ramp = SubResource("GradientTexture1D_u02nq")
-
 [node name="Ship" type="RigidBody2D"]
 physics_interpolation_mode = 2
 mass = 100.0
 physics_material_override = SubResource("PhysicsMaterial_80c6s")
 center_of_mass_mode = 1
+center_of_mass = Vector2(0, 6)
 continuous_cd = 1
 script = ExtResource("1_fko3x")
 
@@ -127,47 +43,69 @@ shape = SubResource("CapsuleShape2D_fko3x")
 zoom = Vector2(0.8, 0.8)
 process_callback = 0
 
-[node name="ExhaustAnchor" type="Node2D" parent="."]
-position = Vector2(0, 132)
+[node name="MainThruster" parent="." instance=ExtResource("3_p0aw5")]
+position = Vector2(-1, 132)
+action_reg_name = "thrust"
+action_sup_name = "super"
 
-[node name="RegularParticles" type="GPUParticles2D" parent="ExhaustAnchor"]
-z_index = -1
-emitting = false
-amount = 1800
-texture = ExtResource("3_xtbrp")
-lifetime = 3.0
-interpolate = false
-fract_delta = false
-draw_order = 0
-process_material = SubResource("ParticleProcessMaterial_aajf2")
-
-[node name="SupperParticles" type="GPUParticles2D" parent="ExhaustAnchor"]
-z_index = -1
-emitting = false
-amount = 1800
-texture = ExtResource("3_xtbrp")
-lifetime = 3.0
-interpolate = false
-fract_delta = false
-draw_order = 0
-process_material = SubResource("ParticleProcessMaterial_sjxpa")
-
-[node name="RcsRigAnchor" type="Node2D" parent="."]
-position = Vector2(49, -99)
-
-[node name="RigParticles" type="GPUParticles2D" parent="RcsRigAnchor"]
-emitting = false
-texture = ExtResource("3_xtbrp")
-preprocess = 0.05
-draw_order = 0
-process_material = SubResource("ParticleProcessMaterial_f2x3s")
-
-[node name="RcsLefAnchor" type="Node2D" parent="."]
+[node name="RcsUL" parent="." instance=ExtResource("4_fa8tt")]
 position = Vector2(-49, -99)
 
-[node name="LefParticles" type="GPUParticles2D" parent="RcsLefAnchor"]
-emitting = false
-texture = ExtResource("3_xtbrp")
-preprocess = 0.05
-draw_order = 0
-process_material = SubResource("ParticleProcessMaterial_pi5np")
+[node name="RcsPortA" parent="RcsUL" index="0"]
+action_names = Array[StringName]([&"rcsMoveDown"])
+local_dir = Vector3(0, -1, 0)
+
+[node name="RcsPortB" parent="RcsUL" index="1"]
+action_names = Array[StringName]([&"rcsTurnRight", &"rcsMoveRight"])
+local_dir = Vector3(-1, 0, 0)
+
+[node name="RcsPortC" parent="RcsUL" index="2"]
+action_names = Array[StringName]([&"rcsMoveUp"])
+
+[node name="RcsUR" parent="." instance=ExtResource("4_fa8tt")]
+position = Vector2(49, -99)
+
+[node name="RcsPortA" parent="RcsUR" index="0"]
+action_names = Array[StringName]([&"rcsMoveDown"])
+local_dir = Vector3(0, -1, 0)
+
+[node name="RcsPortB" parent="RcsUR" index="1"]
+action_names = Array[StringName]([&"rcsTurnLeft", &"rcsMoveLeft"])
+local_dir = Vector3(1, 0, 0)
+
+[node name="RcsPortC" parent="RcsUR" index="2"]
+action_names = Array[StringName]([&"rcsMoveUp"])
+
+[node name="RcsLL" parent="." instance=ExtResource("4_fa8tt")]
+position = Vector2(-49, 111)
+
+[node name="RcsPortA" parent="RcsLL" index="0"]
+action_names = Array[StringName]([&"rcsMoveDown"])
+local_dir = Vector3(0, -1, 0)
+
+[node name="RcsPortB" parent="RcsLL" index="1"]
+action_names = Array[StringName]([&"rcsTurnLeft", &"rcsMoveRight"])
+local_dir = Vector3(-1, 0, 0)
+
+[node name="RcsPortC" parent="RcsLL" index="2"]
+action_names = Array[StringName]([&"rcsMoveUp"])
+
+[node name="RcsLR" parent="." instance=ExtResource("4_fa8tt")]
+position = Vector2(49, 111)
+
+[node name="RcsPortA" parent="RcsLR" index="0"]
+action_names = Array[StringName]([&"rcsMoveDown"])
+local_dir = Vector3(0, -1, 0)
+
+[node name="RcsPortB" parent="RcsLR" index="1"]
+action_names = Array[StringName]([&"rcsTurnRight", &"rcsMoveLeft"])
+local_dir = Vector3(1, 0, 0)
+
+[node name="RcsPortC" parent="RcsLR" index="2"]
+action_names = Array[StringName]([&"rcsMoveUp"])
+
+[editable path="MainThruster"]
+[editable path="RcsUL"]
+[editable path="RcsUR"]
+[editable path="RcsLL"]
+[editable path="RcsLR"]

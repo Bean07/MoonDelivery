@@ -14,7 +14,12 @@ func _ready() -> void:
 
 func phy_tick(body: RigidBody2D) -> void:
 	for port in ports:
-		var fire := Input.is_action_pressed(port.action_name)
+		var fire := false
+		
+		for option in port.action_names:
+			if Input.is_action_pressed(option):
+				fire = true
+		
 		if port.fx.emitting != fire:
 			port.fx.emitting = fire
 		

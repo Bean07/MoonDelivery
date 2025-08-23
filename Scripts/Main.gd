@@ -1,9 +1,13 @@
 extends Node2D
 
+@onready var grav_bodies := get_tree().get_nodes_in_group("GravitationalBody")
 @onready var player = $Ship
-@onready var body   = $Body
 
 func _physics_process(_delta: float) -> void:
-	var Fg: Vector2 = (body.global_position - player.global_position)
-	var F = 10000000*(Fg.normalized()/Fg.length())
-	player.apply_grav_forces(F)
+	var Fnet: Vector2 = Vector2.ZERO
+	for body in grav_bodies:
+		var Fg: Vector2 = (body.global_position - player.global_position)
+		var F = body.mass * (Fg.normalized()/Fg.length())
+		Fnet += F
+		
+	player.apply_grav_forces(Fnet)

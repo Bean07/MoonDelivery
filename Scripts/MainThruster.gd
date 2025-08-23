@@ -18,6 +18,11 @@ class_name MainThruster
 @export var force_sup: float = 50_000.0
 @export var local_dir: Vector2 = Vector2(0,1)
 
+@export_group("Input")
+@export var action_reg_name: String
+@export var action_sup_name: String
+
+
 func _ready() -> void:
 	var pm_reg := FxUtils.get_process_material(fx_reg)
 	FxUtils.configure_fx(fx_reg, 1800, 3.0)
@@ -32,8 +37,8 @@ func _ready() -> void:
 	add_to_group("thrusters")
 
 func phy_tick(body: RigidBody2D) -> void:
-	var sup_en := Input.is_key_pressed(KEY_SHIFT)
-	var reg_en := (not sup_en) and Input.is_key_label_pressed(KEY_UP)
+	var sup_en := Input.is_action_pressed(action_sup_name) && Input.is_action_pressed(action_reg_name)
+	var reg_en := (not sup_en) and Input.is_action_pressed(action_reg_name)
 	
 	if fx_reg.emitting != reg_en:
 		fx_reg.emitting = reg_en
