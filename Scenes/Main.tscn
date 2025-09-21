@@ -9,20 +9,36 @@
 blend_mode = 1
 
 [node name="Main" type="Node2D"]
+position = Vector2(-1, 0)
 script = ExtResource("1_idj7w")
 
-[node name="BackgroundStars" type="Sprite2D" parent="."]
+[node name="Ship" parent="." instance=ExtResource("3_rgh2o")]
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+position = Vector2(6075, 2966)
+motion_scale = Vector2(0.4, 0.4)
+
+[node name="BackgroundStars" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer"]
 z_index = -1
 material = SubResource("CanvasItemMaterial_rgh2o")
-position = Vector2(-26, 6)
+position = Vector2(-6185, -2781)
 rotation = 3.14159
 scale = Vector2(16.1337, 14.1864)
 texture = ExtResource("3_kln2b")
 
-[node name="Ship" parent="." instance=ExtResource("3_rgh2o")]
+[node name="ParallaxLayer2" type="ParallaxLayer" parent="ParallaxBackground"]
+position = Vector2(6075, 2966)
+motion_scale = Vector2(0.1, 0.1)
+
+[node name="BackgroundStars" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer2"]
+z_index = -1
+material = SubResource("CanvasItemMaterial_rgh2o")
+position = Vector2(-6102, -2960)
+rotation = 3.14159
+scale = Vector2(16.1337, 14.1864)
+texture = ExtResource("3_kln2b")
 
 [node name="DefualtMoon" parent="." instance=ExtResource("4_rgh2o")]
-position = Vector2(6076, 2966)
-
-[node name="DefualtMoon2" parent="." instance=ExtResource("4_rgh2o")]
-position = Vector2(-4693, -3400)
+position = Vector2(3432, 3516)
