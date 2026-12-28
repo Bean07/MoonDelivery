@@ -9,4 +9,4 @@ func _ready() -> void:
 	var res: PolygonPoints = load(dir)
 	$Texture.polygon = res.points
 	$CollisionBox.polygon = res.points
-	pass
+	#pass

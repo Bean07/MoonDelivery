@@ -36,7 +36,7 @@ func _ready() -> void:
 	
 	add_to_group("thrusters")
 
-func phy_tick(body: RigidBody2D) -> void:
+func phy_tick(body: RigidBody2D, apply_linear: bool, _apply_angular) -> void:
 	var sup_en := Input.is_action_pressed(action_sup_name) && Input.is_action_pressed(action_reg_name)
 	var reg_en := (not sup_en) and Input.is_action_pressed(action_reg_name)
 	
@@ -47,7 +47,9 @@ func phy_tick(body: RigidBody2D) -> void:
 		
 	if not (reg_en or sup_en):
 		return
-		
+	
+	
 	var force: float = (force_sup if sup_en else force_reg)
 	var f_world: Vector2 = -force * local_dir.normalized().rotated(global_rotation)
-	body.apply_force(f_world)
+	if(apply_linear):
+		body.apply_force(f_world)

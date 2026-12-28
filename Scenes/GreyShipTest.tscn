@@ -1,0 +1,150 @@
+[gd_scene format=3 uid="uid://ckesar6sjnxqs"]
+
+[ext_resource type="Script" uid="uid://rcoik5siiyee" path="res://Scripts/GreyShip.gd" id="1_fa8tt"]
+[ext_resource type="Texture2D" uid="uid://dkoxu8lsxhufr" path="res://Assets/greyShip/legRight.png" id="2_px306"]
+[ext_resource type="Script" uid="uid://c8rfasbrildxe" path="res://Scripts/LandingLeg.gd" id="2_v2bc5"]
+[ext_resource type="PackedScene" uid="uid://deepot11f0hsr" path="res://Scenes/MainThruster.tscn" id="3_px306"]
+[ext_resource type="Texture2D" uid="uid://c1q3ely0ijarg" path="res://Assets/greyShip/legLeft.png" id="3_v2bc5"]
+[ext_resource type="PackedScene" uid="uid://cjqd41sshnltb" path="res://Scenes/RcsThruster3.tscn" id="4_v2bc5"]
+[ext_resource type="Texture2D" uid="uid://dh4efi4afegw7" path="res://Assets/greyShip/Legless.png" id="6_1qgsi"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_80c6s"]
+friction = 0.3
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fko3x"]
+radius = 1.15937
+height = 3.49176
+
+[node name="Ship" type="RigidBody2D" unique_id=416750356]
+physics_interpolation_mode = 2
+mass = 100.0
+physics_material_override = SubResource("PhysicsMaterial_80c6s")
+center_of_mass_mode = 1
+center_of_mass = Vector2(0, 6)
+continuous_cd = 1
+script = ExtResource("1_fa8tt")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1726116572]
+scale = Vector2(2, 2)
+texture = ExtResource("6_1qgsi")
+
+[node name="RightLegJoint" type="PinJoint2D" parent="." unique_id=1669320614]
+position = Vector2(42, 124)
+node_a = NodePath("../RightLeg")
+node_b = NodePath("..")
+bias = 0.9
+softness = 1.0
+motor_target_velocity = 0.12217305
+
+[node name="RightLeg" type="RigidBody2D" parent="." unique_id=1083463371 node_paths=PackedStringArray("parent_body", "pivot_point")]
+script = ExtResource("2_v2bc5")
+parent_body = NodePath("..")
+pivot_point = NodePath("../RightLegJoint")
+target_angle_retracted_deg = -150.0
+
+[node name="RightLegSprite" type="Sprite2D" parent="RightLeg" unique_id=167891686]
+z_index = -1
+scale = Vector2(2, 2)
+texture = ExtResource("2_px306")
+
+[node name="RightLegCollisionBox" type="CollisionShape2D" parent="RightLeg" unique_id=1435933542]
+position = Vector2(93, 195)
+scale = Vector2(6.9003, 2.82969)
+shape = SubResource("CapsuleShape2D_fko3x")
+
+[node name="LeftLegJoint" type="PinJoint2D" parent="." unique_id=123235062]
+position = Vector2(-42.000004, 124)
+node_a = NodePath("../LeftLeg")
+node_b = NodePath("..")
+bias = 0.9
+softness = 1.0
+motor_target_velocity = 0.12217305
+
+[node name="LeftLeg" type="RigidBody2D" parent="." unique_id=198578537 node_paths=PackedStringArray("parent_body", "pivot_point")]
+script = ExtResource("2_v2bc5")
+parent_body = NodePath("..")
+pivot_point = NodePath("../LeftLegJoint")
+
+[node name="LeftLegSprite" type="Sprite2D" parent="LeftLeg" unique_id=1599743521]
+z_index = -1
+scale = Vector2(2, 2)
+texture = ExtResource("3_v2bc5")
+
+[node name="LeftLegCollisionBox" type="CollisionShape2D" parent="LeftLeg" unique_id=577813345]
+position = Vector2(-93, 195)
+scale = Vector2(6.9003, 2.82969)
+shape = SubResource("CapsuleShape2D_fko3x")
+
+[node name="BodyCollisionBox" type="CollisionPolygon2D" parent="." unique_id=1743515882]
+polygon = PackedVector2Array(-48, -118, -29, -156, 0, -186, 29, -156, 48, -118, 48, 124, 22, 123, 22, 170, -22, 170, -22, 124, -48, 124)
+
+[node name="MainThruster" parent="." unique_id=1367282107 instance=ExtResource("3_px306")]
+position = Vector2(-1, 132)
+action_reg_name = "thrust"
+action_sup_name = "super"
+
+[node name="RcsUL" parent="." unique_id=1074939675 instance=ExtResource("4_v2bc5")]
+z_index = -1
+position = Vector2(-49, -99)
+
+[node name="RcsPortA" parent="RcsUL" index="0"]
+action_names = Array[StringName]([&"rcsMoveDown"])
+local_dir = Vector3(0, -1, 0)
+
+[node name="RcsPortB" parent="RcsUL" index="1"]
+action_names = Array[StringName]([&"rcsTurnRight", &"rcsMoveRight"])
+local_dir = Vector3(-1, 0, 0)
+
+[node name="RcsPortC" parent="RcsUL" index="2"]
+action_names = Array[StringName]([&"rcsMoveUp"])
+
+[node name="RcsUR" parent="." unique_id=169893556 instance=ExtResource("4_v2bc5")]
+z_index = -1
+position = Vector2(49, -99)
+
+[node name="RcsPortA" parent="RcsUR" index="0"]
+action_names = Array[StringName]([&"rcsMoveDown"])
+local_dir = Vector3(0, -1, 0)
+
+[node name="RcsPortB" parent="RcsUR" index="1"]
+action_names = Array[StringName]([&"rcsTurnLeft", &"rcsMoveLeft"])
+local_dir = Vector3(1, 0, 0)
+
+[node name="RcsPortC" parent="RcsUR" index="2"]
+action_names = Array[StringName]([&"rcsMoveUp"])
+
+[node name="RcsLL" parent="." unique_id=705356174 instance=ExtResource("4_v2bc5")]
+z_index = -1
+position = Vector2(-49, 111)
+
+[node name="RcsPortA" parent="RcsLL" index="0"]
+action_names = Array[StringName]([&"rcsMoveDown"])
+local_dir = Vector3(0, -1, 0)
+
+[node name="RcsPortB" parent="RcsLL" index="1"]
+action_names = Array[StringName]([&"rcsTurnLeft", &"rcsMoveRight"])
+local_dir = Vector3(-1, 0, 0)
+
+[node name="RcsPortC" parent="RcsLL" index="2"]
+action_names = Array[StringName]([&"rcsMoveUp"])
+
+[node name="RcsLR" parent="." unique_id=992724032 instance=ExtResource("4_v2bc5")]
+z_index = -1
+position = Vector2(49, 111)
+
+[node name="RcsPortA" parent="RcsLR" index="0"]
+action_names = Array[StringName]([&"rcsMoveDown"])
+local_dir = Vector3(0, -1, 0)
+
+[node name="RcsPortB" parent="RcsLR" index="1"]
+action_names = Array[StringName]([&"rcsTurnRight", &"rcsMoveLeft"])
+local_dir = Vector3(1, 0, 0)
+
+[node name="RcsPortC" parent="RcsLR" index="2"]
+action_names = Array[StringName]([&"rcsMoveUp"])
+
+[editable path="MainThruster"]
+[editable path="RcsUL"]
+[editable path="RcsUR"]
+[editable path="RcsLL"]
+[editable path="RcsLR"]

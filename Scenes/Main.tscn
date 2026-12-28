@@ -1,44 +1,18 @@
-[gd_scene load_steps=6 format=3 uid="uid://b6f05ip2jouas"]
+[gd_scene format=3 uid="uid://b6f05ip2jouas"]
 
 [ext_resource type="Script" uid="uid://b8y2fipox7uda" path="res://Scripts/Main.gd" id="1_idj7w"]
-[ext_resource type="Texture2D" uid="uid://cmvrvtowtu75b" path="res://Assets/BackgroundStars.jpg" id="3_kln2b"]
-[ext_resource type="PackedScene" uid="uid://ixnsbostmfx8" path="res://Scenes/GreyShip.tscn" id="3_rgh2o"]
-[ext_resource type="PackedScene" uid="uid://f2cd20i7syor" path="res://Scenes/DefualtMoon.tscn" id="4_rgh2o"]
+[ext_resource type="PackedScene" uid="uid://ckesar6sjnxqs" path="res://Scenes/GreyShipTest.tscn" id="4_pbw6q"]
+[ext_resource type="PackedScene" uid="uid://f2cd20i7syor" path="res://Scenes/TestPlanet.tscn" id="4_rgh2o"]
 
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_rgh2o"]
-blend_mode = 1
-
-[node name="Main" type="Node2D"]
-position = Vector2(-1, 0)
+[node name="Main" type="Node2D" unique_id=1656297937]
 script = ExtResource("1_idj7w")
 
-[node name="Ship" parent="." instance=ExtResource("3_rgh2o")]
-
-[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
-
-[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground"]
-position = Vector2(6075, 2966)
-motion_scale = Vector2(0.4, 0.4)
-
-[node name="BackgroundStars" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer"]
-z_index = -1
-material = SubResource("CanvasItemMaterial_rgh2o")
-position = Vector2(-6185, -2781)
-rotation = 3.14159
-scale = Vector2(16.1337, 14.1864)
-texture = ExtResource("3_kln2b")
-
-[node name="ParallaxLayer2" type="ParallaxLayer" parent="ParallaxBackground"]
-position = Vector2(6075, 2966)
-motion_scale = Vector2(0.1, 0.1)
-
-[node name="BackgroundStars" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer2"]
-z_index = -1
-material = SubResource("CanvasItemMaterial_rgh2o")
-position = Vector2(-6102, -2960)
-rotation = 3.14159
-scale = Vector2(16.1337, 14.1864)
-texture = ExtResource("3_kln2b")
-
-[node name="DefualtMoon" parent="." instance=ExtResource("4_rgh2o")]
+[node name="DefualtMoon" parent="." unique_id=657407671 instance=ExtResource("4_rgh2o")]
+z_index = 1
 position = Vector2(3432, 3516)
+
+[node name="Ship" parent="." unique_id=416750356 node_paths=PackedStringArray("camera") instance=ExtResource("4_pbw6q")]
+camera = NodePath("Camera2D")
+
+[node name="Camera2D" type="Camera2D" parent="Ship" unique_id=839424998]
+ignore_rotation = false

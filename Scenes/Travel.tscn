@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://dtr2i1dm087sf"]
+
+[ext_resource type="Script" uid="uid://cp16u3aijdxnq" path="res://Scripts/Travel.gd" id="1_ryeps"]
+[ext_resource type="PackedScene" uid="uid://ckesar6sjnxqs" path="res://Scenes/GreyShipTest.tscn" id="1_xx2l7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrxwt"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ryeps"]
+load_path = "res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex"
+
+[node name="Main" type="Node2D" unique_id=420150613]
+script = ExtResource("1_ryeps")
+
+[node name="Ship" parent="." unique_id=416750356 node_paths=PackedStringArray("camera") instance=ExtResource("1_xx2l7")]
+position = Vector2(435, 223)
+camera = NodePath("Camera2D")
+
+[node name="Camera2D" type="Camera2D" parent="Ship" unique_id=1361912973]
+
+[node name="box" type="RigidBody2D" parent="." unique_id=2013229750]
+position = Vector2(758, 211)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="box" unique_id=1393615702]
+scale = Vector2(1.3175716, 1.3175716)
+shape = SubResource("RectangleShape2D_xrxwt")
+
+[node name="Sprite2D" type="Sprite2D" parent="box" unique_id=1498828590]
+scale = Vector2(0.205, 0.205)
+texture = SubResource("CompressedTexture2D_ryeps")

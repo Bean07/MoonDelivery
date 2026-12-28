@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://uul3u7dwipjg"]
+
+[ext_resource type="Script" uid="uid://b8y2fipox7uda" path="res://Scripts/Main.gd" id="1_hk5a2"]
+[ext_resource type="Texture2D" uid="uid://cmvrvtowtu75b" path="res://Assets/BackgroundStars.jpg" id="2_deypp"]
+[ext_resource type="PackedScene" uid="uid://f2cd20i7syor" path="res://Scenes/TestPlanet.tscn" id="3_6hri2"]
+[ext_resource type="PackedScene" uid="uid://clcv5tbrfbduf" path="res://Scenes/TestMoon.tscn" id="4_deypp"]
+[ext_resource type="PackedScene" uid="uid://ckesar6sjnxqs" path="res://Scenes/GreyShipTest.tscn" id="4_hk5a2"]
+[ext_resource type="Texture2D" uid="uid://c4lsi0xb6raps" path="res://Assets/CircleTest.png" id="6_6hri2"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_rgh2o"]
+blend_mode = 1
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_deypp"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_xrxwt"]
+viewport_path = NodePath("MiniMapPort")
+
+[node name="Main" type="Node2D" unique_id=1656297937]
+script = ExtResource("1_hk5a2")
+next_scene = "uid://dtr2i1dm087sf"
+
+[node name="MiniMapPort" type="SubViewport" parent="." unique_id=894407537]
+handle_input_locally = false
+canvas_cull_mask = 4294967289
+render_target_update_mode = 4
+
+[node name="MiniCam" type="Camera2D" parent="MiniMapPort" unique_id=1878830659]
+position = Vector2(-599, -308)
+offset = Vector2(-9.885, 0)
+zoom = Vector2(0.008, 0.008)
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1375568084]
+scroll_scale = Vector2(0.5, 0.5)
+repeat_size = Vector2(10000, 5000)
+repeat_times = 20
+
+[node name="BackgroundStars" type="Sprite2D" parent="Parallax2D" unique_id=1882234388]
+z_index = -1
+material = SubResource("CanvasItemMaterial_rgh2o")
+position = Vector2(-6185, -2781)
+rotation = 3.14159
+scale = Vector2(16.1337, 14.1864)
+texture = ExtResource("2_deypp")
+
+[node name="Parallax2D2" type="Parallax2D" parent="." unique_id=1988143004]
+repeat_size = Vector2(10000, 5000)
+repeat_times = 20
+
+[node name="BackgroundStars" type="Sprite2D" parent="Parallax2D2" unique_id=1014205702]
+z_index = -1
+material = SubResource("CanvasItemMaterial_rgh2o")
+position = Vector2(-6185, -2781)
+rotation = 3.14159
+scale = Vector2(16.1337, 14.1864)
+texture = ExtResource("2_deypp")
+
+[node name="DefualtMoon" parent="." unique_id=657407671 instance=ExtResource("3_6hri2")]
+z_index = 1
+position = Vector2(3432, 3516)
+
+[node name="TestMoon" parent="." unique_id=184778231 instance=ExtResource("4_deypp")]
+position = Vector2(-15026, -8340)
+
+[node name="Ship" parent="." unique_id=416750356 node_paths=PackedStringArray("camera") instance=ExtResource("4_hk5a2")]
+visibility_layer = 4
+camera = NodePath("Camera2D")
+
+[node name="Camera2D" type="Camera2D" parent="Ship" unique_id=839424998]
+visibility_layer = 3
+ignore_rotation = false
+
+[node name="tick" type="Sprite2D" parent="." unique_id=820572775]
+position = Vector2(-5797, -2412)
+scale = Vector2(894.3289, 1351.9553)
+texture = SubResource("PlaceholderTexture2D_deypp")
+
+[node name="bar" type="Sprite2D" parent="." unique_id=449486668]
+position = Vector2(-7424, -2750)
+texture = ExtResource("6_6hri2")
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=1051843697]
+layer = 4
+
+[node name="UI" type="Control" parent="CanvasLayer2" unique_id=392679460]
+visibility_layer = 2
+z_index = 5
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer2/UI" unique_id=1872158423]
+layout_mode = 0
+offset_left = 953.0
+offset_top = 3.0
+offset_right = 1465.0
+offset_bottom = 515.0
+scale = Vector2(0.3846984, 0.36669943)
+texture = SubResource("ViewportTexture_xrxwt")

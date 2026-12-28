@@ -1,10 +1,10 @@
-[gd_scene load_steps=13 format=3 uid="uid://deepot11f0hsr"]
+[gd_scene format=3 uid="uid://deepot11f0hsr"]
 
 [ext_resource type="Texture2D" uid="uid://shqxblldsqkw" path="res://Assets/Circle.png" id="1_bewvn"]
 [ext_resource type="Script" uid="uid://c6ik7lu8wy6it" path="res://Scripts/MainThruster.gd" id="1_qqfaf"]
 
 [sub_resource type="Gradient" id="Gradient_qqfaf"]
-colors = PackedColorArray(0.882353, 0.498039, 0, 1, 0.439216, 0.439216, 0.439216, 1)
+colors = PackedColorArray(0.882353, 0.498039, 0, 1, 0.4392157, 0.4392157, 0.4392157, 1)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_hw4l3"]
 gradient = SubResource("Gradient_qqfaf")
@@ -52,14 +52,14 @@ scale_max = 2.0
 scale_curve = SubResource("CurveTexture_u02nq")
 color_ramp = SubResource("GradientTexture1D_aajf2")
 
-[node name="MainThruster" type="Node2D" node_paths=PackedStringArray("fx_reg", "fx_sup")]
+[node name="MainThruster" type="Node2D" unique_id=16261705 node_paths=PackedStringArray("fx_reg", "fx_sup")]
 script = ExtResource("1_qqfaf")
 fx_reg = NodePath("ExhaustAnchor/RegularParticles")
 fx_sup = NodePath("ExhaustAnchor/SupperParticles")
 
-[node name="ExhaustAnchor" type="Node2D" parent="."]
+[node name="ExhaustAnchor" type="Node2D" parent="." unique_id=303931512]
 
-[node name="RegularParticles" type="GPUParticles2D" parent="ExhaustAnchor"]
+[node name="RegularParticles" type="GPUParticles2D" parent="ExhaustAnchor" unique_id=1405248036]
 z_index = -1
 emitting = false
 amount = 1800
@@ -70,7 +70,7 @@ fract_delta = false
 draw_order = 0
 process_material = SubResource("ParticleProcessMaterial_t4t8n")
 
-[node name="SupperParticles" type="GPUParticles2D" parent="ExhaustAnchor"]
+[node name="SupperParticles" type="GPUParticles2D" parent="ExhaustAnchor" unique_id=1288659462]
 z_index = -1
 emitting = false
 amount = 1800

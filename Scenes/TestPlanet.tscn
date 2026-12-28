@@ -1,11 +1,11 @@
-[gd_scene load_steps=2 format=3 uid="uid://f2cd20i7syor"]
+[gd_scene format=3 uid="uid://f2cd20i7syor"]
 
-[ext_resource type="PackedScene" uid="uid://chtucujsrljpa" path="res://Scenes/BasePlanet.tscn" id="1_iyhcn"]
+[ext_resource type="PackedScene" uid="uid://chtucujsrljpa" path="res://Scenes/BasePlanet.tscn" id="1_3f3wf"]
 
-[node name="DefualtMoon" type="Node2D"]
+[node name="TestPlanet" type="Node2D" unique_id=1379140273]
 
-[node name="Planet" parent="." instance=ExtResource("1_iyhcn")]
-mass = 2e+07
+[node name="Planet" parent="." unique_id=880400695 instance=ExtResource("1_3f3wf")]
+mass = 20000000.0
 planet_name = "DefualtMoon"
 
 [node name="Texture" parent="Planet" index="0"]
